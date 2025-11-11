@@ -1,0 +1,13 @@
+import random, time
+def send_packet(data):
+    checksum = sum(data) % 256
+    return data + [checksum]
+
+def receive_packet(packet):
+    valid = sum(packet[:-1]) % 256 == packet[-1]
+    return "Valid" if valid else "Corrupted"
+
+data = [random.randint(0,255) for _ in range(5)]
+packet = send_packet(data)
+print("TX:", data)
+print("RX Status:", receive_packet(packet))
